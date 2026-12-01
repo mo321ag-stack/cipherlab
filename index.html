@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CipherLab – Communications Security Toolkit</title><style>:root{--bg:#0a111d;--pn:#111b2c;--pn2:#0d1626;--ed:#22304a;--tx:#e8eef7;--mu:#8b9bb4;--ac:#f0b429;--ac2:#3b82f6;--ok:#4ade80;--er:#ff6b6b;--r:10px;--sh:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.25)}
+[data-theme=light]{--bg:#f1f4f9;--pn:#fff;--pn2:#f7f9fc;--ed:#d5ddea;--tx:#0f1b2d;--mu:#5a6b84;--ac:#b36b00;--ac2:#1d4ed8;--ok:#15803d;--er:#b91c1c;--sh:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Inter,system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;gap:.7rem;align-items:center;padding:.65rem 1.1rem;border-bottom:1px solid var(--ed);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:6}
+.logo{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),#e5732b);color:#10151f;font:700 18px ui-monospace,Consolas,monospace}
+h1{font-size:1.1rem;margin:0;letter-spacing:.01em}h1 small{display:block;font-weight:400;color:var(--mu);font-size:.72rem}.sp{flex:1}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--pn2);border:1px solid var(--ed);border-radius:8px;padding:.5rem .8rem;transition:border-color .15s,background .15s}
+button{cursor:pointer;font-weight:500}button:hover{border-color:var(--ac)}button:active{transform:translateY(1px)}
+button.pri{background:var(--ac);color:#171717;border-color:var(--ac);font-weight:650}button.pri:hover{filter:brightness(1.08)}
+button.sec{background:transparent}:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+input:focus,textarea:focus,select:focus{border-color:var(--ac2);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac2) 25%,transparent)}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 58px)}
+nav{border-inline-end:1px solid var(--ed);padding:.8rem .6rem;background:var(--pn2)}nav h4{margin:.9rem .6rem .3rem;font-size:.72rem;font-weight:600;color:var(--mu);letter-spacing:.06em}nav h4:first-child{margin-top:.2rem}
+nav button{display:block;width:100%;text-align:start;border:0;border-radius:7px;background:none;margin:1px 0;padding:.42rem .7rem;color:var(--mu)}
+nav button:hover{background:var(--pn);color:var(--tx)}nav button.on{background:var(--pn);color:var(--tx);box-shadow:inset 3px 0 var(--ac)}[dir=rtl] nav button.on{box-shadow:inset -3px 0 var(--ac)}
+main{padding:1.4rem clamp(1rem,3vw,2.2rem);max-width:1040px;width:100%}h2{margin:.1rem 0 .3rem;font-size:1.55rem;letter-spacing:-.01em}h3{font-size:1rem;margin:1.4rem 0 .5rem}
+.desc{color:var(--mu);margin:0 0 1rem;max-width:70ch}.desc code{display:inline-block;margin-top:.3rem;padding:.1rem .5rem;border-radius:6px;background:var(--pn);border:1px solid var(--ed);color:var(--ac);font:.82rem ui-monospace,Consolas,monospace}
+label{display:block;color:var(--mu);font-size:.8rem;font-weight:600;margin:.8rem 0 .3rem}
+textarea,input[type=text],input:not([type]),select{width:100%}textarea{min-height:110px;resize:vertical;font:.95rem/1.5 ui-monospace,Consolas,monospace}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0}.row>*{width:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+pre{background:var(--pn);border:1px solid var(--ed);border-radius:var(--r);padding:.85rem 1rem;overflow:auto;white-space:pre-wrap;word-break:break-word;font:.84rem/1.6 ui-monospace,Consolas,monospace;margin:0;min-height:2.8rem;box-shadow:var(--sh)}
+#out{min-height:110px;font-size:1.05rem;letter-spacing:.04em;color:var(--ac);border-top:2px solid var(--ac)}#steps{border-inline-start:3px solid var(--ac2);margin-top:.6rem}
+#err{color:var(--er);min-height:1.4rem;font-weight:500}.ok{color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--pn);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}.tbl td,.tbl th{border-bottom:1px solid var(--ed);padding:.55rem .7rem;text-align:start;vertical-align:top}.tbl th{background:var(--pn2);color:var(--mu);font-size:.75rem}
+#view>.tblwrap,#res,#bf{overflow-x:auto}.note{color:var(--mu);font-size:.82rem}#menu{display:none}
+footer{padding:1.2rem;color:var(--mu);font-size:.78rem;border-top:1px solid var(--ed)}
+@media(max-width:760px){.shell{grid-template-columns:1fr}nav{display:none;position:fixed;inset:58px 0 0 0;z-index:5;overflow:auto;background:var(--bg)}nav.open{display:block}#menu{display:block}.two{grid-template-columns:1fr}h1 small{display:none}h2{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,nav,.row,textarea,input,select,label,footer,.desc{display:none!important}.shell{display:block}body{background:#fff;color:#000}pre{border:0;color:#000;background:#fff;box-shadow:none}}
+</style></head><body>
+<header><button id="menu" aria-label="Menu">☰</button><span class="logo">⌁</span><h1>CipherLab <small>Communications Security Toolkit · EEC 280</small></h1><span class="sp"></span><button id="lang">العربية</button><button id="theme">Light</button></header>
+<div class="shell"><nav id="nav"></nav><main id="view"></main></div><footer>CipherLab · EEC 280 Communications Security · runs entirely in your browser, nothing is uploaded.</footer>
+<script>/* CipherLab core: every cipher returns {out, steps[]}. Runs in browser and Node. */
+const m=(n,k=26)=>((n%k)+k)%k, A=s=>s.toUpperCase().replace(/[^A-Z]/g,''), N=c=>c.charCodeAt(0)-65, L=n=>String.fromCharCode(65+m(n));
+const fail=s=>{throw new Error(s)}, norm=s=>s.replace(/[^A-Z0-9]/gi,'').toUpperCase(), strip=s=>s.replace(/\s/g,'').toUpperCase();
+const restore=(t,r)=>{let i=0;return [...t].map(c=>/[a-z]/i.test(c)?(c===c.toLowerCase()?r[i++].toLowerCase():r[i++]):c).join('')};
+const gcd=(a,b)=>b?gcd(b,a%b):a, minor=(M,i,j)=>M.filter((_,r)=>r!==i).map(r=>r.filter((_,c)=>c!==j));
+const det=M=>M.length===1?M[0][0]:M.length===2?M[0][0]*M[1][1]-M[0][1]*M[1][0]:M[0].reduce((d,x,j)=>d+(j%2?-1:1)*x*det(minor(M,0,j)),0);
+function keyArr(k){k=k.trim();if(!k)fail('Key is empty.');if(/^[\d\s,]+$/.test(k))return /[\s,]/.test(k)?k.split(/[\s,]+/).filter(Boolean).map(x=>m(+x)):[...k].map(Number);const a=A(k);if(!a)fail('Key must be letters or numbers.');return [...a].map(N)}
+function vig(t,K,dec,type){const P=[...A(t)];if(!P.length)fail('Enter text containing letters.');const n=K.length,out=[],ks=[],st=[];
+ for(let i=0;i<P.length;i++){const src=((type==='autoP')===!dec)?P:out;const k=(type==='vig'||i<n)?K[i%n]:N(src[i-n]);const p=N(P[i]),raw=dec?p-k+26:p+k;ks.push(L(k));out.push(L(raw));
+  st.push(`${i+1}. ${P[i]}(${p}) ${dec?'− '+L(k)+'('+k+') + 26':'+ '+L(k)+'('+k+')'} = ${raw} mod 26 = ${m(raw)} → ${out[i]}`)}
+ return{out:restore(t,out.join('')),steps:['Letters: '+P.join(' '),'Numbers: '+P.map(N).join(' '),'Key stream: '+ks.join(' '),'',...st]}}
+function pfM(k){if(!A(k))fail('Playfair keyword is empty.');return[...new Set((A(k)+'ABCDEFGHIKLMNOPQRSTUVWXYZ').replace(/J/g,'I'))].join('')}
+const IMPL={
+caesar(t,o,dec){const k=Number(o.key);if(!Number.isInteger(k)||k<1||k>25)fail('Caesar shift must be an integer 1–25.');return vig(t,[k],dec,'vig')},
+mono(t,o,dec){let k=A(o.key),S;if(!k)fail('Enter a 26-letter alphabet or a keyword.');if(k.length===26){if(new Set(k).size!==26)fail('Substitution alphabet needs 26 unique letters.');S=k}else S=[...new Set(k+'ABCDEFGHIJKLMNOPQRSTUVWXYZ')].join('');
+ const P=[...A(t)];if(!P.length)fail('Enter text containing letters.');const out=P.map(c=>dec?L(S.indexOf(c)):S[N(c)]);
+ return{out:restore(t,out.join('')),steps:['Plain : ABCDEFGHIJKLMNOPQRSTUVWXYZ','Cipher: '+S,'',...P.map((c,i)=>`${c} → ${out[i]}`)]}},
+playfair(t,o,dec){const M=pfM(o.key),txt=A(t).replace(/J/g,'I');if(!txt)fail('Enter text containing letters.');const pr=[];
+ if(dec){if(txt.length%2)fail('Playfair ciphertext must have even length.');for(let i=0;i<txt.length;i+=2)pr.push(txt.substr(i,2))}else for(let i=0;i<txt.length;){const a=txt[i],b=txt[i+1];if(!b||a===b){pr.push(a+'X');i+=b?1:2}else{pr.push(a+b);i+=2}}
+ const st=['Matrix (I/J combined):',...[0,1,2,3,4].map(r=>'  '+[...M.substr(r*5,5)].join(' ')),'','Digraphs: '+pr.join(' '),''],out=pr.map(p=>{const[a,b]=[...p].map(c=>M.indexOf(c)),[r1,c1,r2,c2]=[a/5|0,a%5,b/5|0,b%5],d=dec?4:1;let x,y,rule;
+  if(r1===r2){x=M[r1*5+(c1+d)%5];y=M[r2*5+(c2+d)%5];rule='same row → '+(dec?'left':'right')}else if(c1===c2){x=M[((r1+d)%5)*5+c1];y=M[((r2+d)%5)*5+c2];rule='same column → '+(dec?'up':'down')}else{x=M[r1*5+c2];y=M[r2*5+c1];rule='rectangle → swap columns'}
+  st.push(`${p} (${r1},${c1}) (${r2},${c2}): ${rule} → ${x+y}`);return x+y});
+ if(!dec)st.unshift('Preprocessing: J→I, X inserted between double letters, X added if odd length.');return{out:out.join(''),steps:st}},
+hill(t,o,dec){const v=o.key.trim().split(/[\s,]+/).map(Number),n=v.length===4?2:v.length===9?3:fail('Hill key needs 4 (2×2) or 9 (3×3) integers.');if(v.some(x=>!Number.isInteger(x)))fail('Hill key must contain integers.');
+ const K=[...Array(n)].map((_,i)=>v.slice(i*n,i*n+n).map(x=>m(x))),D=det(K),d=m(D),g=gcd(d,26);if(g!==1)fail(`Matrix is not invertible: det = ${D} ≡ ${d} (mod 26), gcd(${d},26) = ${g} ≠ 1.`);
+ let di=1;while(m(d*di)!==1)di++;const adj=K.map((_,i)=>K.map((_,j)=>m(((i+j)%2?-1:1)*det(minor(K,j,i))))),Ki=adj.map(r=>r.map(x=>m(x*di))),M=dec?Ki:K,fm=X=>X.map(r=>'  ['+r.join(' ')+']');
+ const P=[...A(t)];if(!P.length)fail('Enter text containing letters.');const pad=[];if(dec&&P.length%n)fail(`Ciphertext length must be a multiple of ${n}.`);while(P.length%n){P.push('X');pad.push('X')}
+ const st=['Key matrix K:',...fm(K),`det(K) = ${D} ≡ ${d} (mod 26); gcd(${d},26) = 1 ✓; ${d}⁻¹ mod 26 = ${di}`,'K⁻¹ = '+di+' × adj(K) mod 26:',...fm(Ki),pad.length?`Padding: added ${pad.length} X.`:'','',`Using ${dec?'K⁻¹':'K'}:`],out=[];
+ for(let b=0;b<P.length;b+=n){const x=P.slice(b,b+n).map(N);st.push(`Block ${P.slice(b,b+n).join('')} = [${x}]`);for(let i=0;i<n;i++){const s=M[i].reduce((a,c,j)=>a+c*x[j],0);st.push(`  ${M[i].map((c,j)=>c+'×'+x[j]).join(' + ')} = ${s} mod 26 = ${m(s)} → ${L(s)}`);out.push(L(s))}}
+ return{out:out.join(''),steps:st}},
+vig:(t,o,d)=>vig(t,keyArr(o.key),d,'vig'),autoP:(t,o,d)=>vig(t,keyArr(o.key),d,'autoP'),autoC:(t,o,d)=>vig(t,keyArr(o.key),d,'autoC'),
+vernam:(t,o,d)=>xor(t,o,d,false),
+otp(t,o,dec){if(o.mode==='bin')return xor(t,o,dec,true);if(!/^[a-z\s]+$/i.test(o.key.trim()))fail('Alphabetic OTP key must contain letters only.');const K=keyArr(o.key),n=A(t).length;if(K.length!==n)fail(`OTP key must equal message length: key ${K.length} letters, message ${n} letters.`);
+ const r=vig(t,K,dec,'vig');r.steps.push('','Perfect secrecy: a truly random key as long as the message, used once, makes every plaintext equally likely for a given ciphertext. Never reuse this key.');return r},
+rail(t,o,dec){const d=Number(o.key),T=strip(t),n=T.length;if(!Number.isInteger(d)||d<2)fail('Rail Fence depth must be an integer ≥ 2.');if(!n)fail('Input is empty.');const p=[];let r=0,s=1;for(let i=0;i<n;i++){p.push(r);if(r===0)s=1;else if(r===d-1)s=-1;r+=s}
+ const ord=[...Array(n).keys()].sort((a,b)=>p[a]-p[b]||a-b),res=[];ord.forEach((ix,j)=>{if(dec)res[ix]=T[j];else res[j]=T[ix]});
+ const src=dec?res.join(''):T,grid=[...Array(d).keys()].map(q=>`Rail ${q+1}: `+[...src].map((c,i)=>p[i]===q?c:'·').join(' ')),rails=[...Array(d).keys()].map(q=>`Rail ${q+1}: `+[...src].filter((_,i)=>p[i]===q).join(''));
+ return{out:res.join(''),steps:['Spaces removed, uppercased: '+T,'Zigzag'+(dec?' (rebuilt from ciphertext lengths)':'')+':',...grid,'',dec?'Rails refilled in order, then read in zigzag order.':'Rails read top to bottom:',...rails]}},
+row:(t,o,d)=>colT(t,o,d,!!o.pad),
+double(t,o,dec){const s1=o.t1||'rail',s2=o.t2||'rail',f=(ty,x,k,d)=>ty==='rail'?IMPL.rail(x,{key:k},d):colT(x,{key:k},d,false),a=dec?[s2,o.key2,'Stage 2']:[s1,o.key,'Stage 1'],b=dec?[s1,o.key,'Stage 1']:[s2,o.key2,'Stage 2'];
+ const r1=f(a[0],t,a[1],dec),r2=f(b[0],r1.out,b[1],dec);return{out:r2.out,steps:[`${a[2]} (${a[0]}, key ${a[1]}) ${dec?'undone':''}:`,...r1.steps,'','→ '+r1.out,'',`${b[2]} (${b[0]}, key ${b[1]}) ${dec?'undone':''}:`,...r2.steps]}}};
+function bitsOf(s,bin){if(bin){if(!/^[01\s]+$/.test(s)||!/[01]/.test(s))fail('Binary mode: use only 0 and 1.');return s.replace(/\s/g,'')}return[...s].map(c=>c.charCodeAt(0)>255?fail('Text mode supports character codes up to 255.'):c.charCodeAt(0).toString(2).padStart(8,'0')).join('')}
+const grp=b=>b.length%8?b:b.replace(/(.{8})/g,'$1 ').trim();
+function xor(t,o,dec,strict){const bin=o.mode==='bin',P=bitsOf(t,bin||dec);let K=bitsOf(o.key,bin);if(!K)fail('Key is empty.');if(strict&&K.length!==P.length)fail(`OTP key must equal message length: key ${K.length} bits, message ${P.length} bits.`);
+ let note='';if(K.length<P.length){note='Key shorter than message: repeated (Vernam loop). This is NOT a one-time pad.';K=K.repeat(Math.ceil(P.length/K.length))}K=K.slice(0,P.length);const X=[...P].map((b,i)=>b^K[i]).join('');
+ let out=grp(X);if(dec&&!bin){if(X.length%8)fail('Ciphertext bits must be a multiple of 8 in text mode.');out=X.match(/.{8}/g).map(b=>String.fromCharCode(parseInt(b,2))).join('')}
+ return{out,steps:[(dec?'Ciphertext':'Plaintext')+' bits: '+grp(P),'Key bits       : '+grp(K),'XOR result     : '+grp(X),note,'','XOR truth table: 0⊕0=0  0⊕1=1  1⊕0=1  1⊕1=0','Vernam vs OTP: Vernam is the XOR method (key may loop); OTP additionally needs a truly random key, as long as the message, never reused.']}}
+function colRank(k){k=k.trim();const a=/^[\d\s,]+$/.test(k)?(/[\s,]/.test(k)?k.split(/[\s,]+/).filter(Boolean).map(Number):[...k].map(Number)):[...A(k)];if(a.length<2)fail('Transposition key needs at least 2 columns.');return a.map((v,i)=>a.filter((w,j)=>w<v||(w===v&&j<i)).length)}
+function colT(t,o,dec,pad,ranks){let T=strip(t);const R=ranks||colRank(o.key),c=R.length,ord=R.map((_,i)=>i).sort((a,b)=>R[a]-R[b]);if(!T)fail('Input is empty.');const st=['Spaces removed, uppercased: '+T,'Key ranks: '+R.map(x=>x+1).join(' ')+'   (columns read in order: '+ord.map(x=>x+1).join(', ')+')'];let out;
+ if(!dec){let pn=0;if(pad)while(T.length%c){T+='X';pn++}const rows=T.match(new RegExp('.{1,'+c+'}','g')),cols=ord.map(j=>rows.map(r=>r[j]||'').join(''));out=cols.join('');st.push('Col: '+[...Array(c).keys()].map(x=>x+1).join(' '),...rows.map(r=>'     '+[...r].join(' ')),pn?`Padding used: ${pn} X added.`:'No padding (last row may be irregular).','Columns read: '+cols.join(' | '))}
+ else{const n=T.length,f=n/c|0,rem=n%c,cols=[];let p=0;ord.forEach(j=>{const l=f+(j<rem?1:0);cols[j]=T.slice(p,p+l);p+=l});out='';for(let r=0;r<Math.ceil(n/c);r++)for(let j=0;j<c;j++)out+=cols[j][r]||'';st.push('Column lengths: '+cols.map(x=>x.length).join(' '),'Columns restored: '+cols.join(' | '),'Rows read left→right, top→bottom.')}
+ return{out,steps:st}}
+const F={caesar:['C = (P + K) mod 26','P = (C − K + 26) mod 26'],mono:['C = S[P]','P = S⁻¹[C]'],playfair:['Row: right · Column: down · Rectangle: swap columns','Row: left · Column: up · Rectangle: swap columns'],hill:['C = K × P mod 26','P = K⁻¹ × C mod 26'],vig:['Ci = (Pi + Ki) mod 26','Pi = (Ci − Ki + 26) mod 26'],vernam:['C = P XOR K','P = C XOR K'],otp:['C = (P + K) mod 26 | C = P XOR K','P = (C − K + 26) mod 26 | P = C XOR K'],rail:['Write zigzag on d rails, read rail by rail','Rebuild zigzag, fill rails in order, read zigzag'],row:['Write in rows, read columns in key-rank order','Cut ciphertext into columns by key rank, read rows'],double:['Stage 1 then stage 2','Undo stage 2 then stage 1']};
+F.autoP=F.autoC=F.vig;
+function run(id,t,o,dec){if(!t.trim())fail('Input is empty.');const r=IMPL[id](t,o,dec),pre=['Mode: '+(dec?'Decryption':'Encryption'),'Input: '+t,'Key: '+(o.key||''),'Alphabet: '+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((c,i)=>c+'='+i).join(' '),'Formula: '+F[id][dec?1:0],'────────'];let v;
+ try{const e=norm(t),b=norm(IMPL[id](r.out,o,!dec).out);v=(dec?norm(IMPL[id](r.out,o,false).out):b).startsWith(e)?'✓ Verified: reverse operation reproduces the input.':'≠ Reverse differs (preprocessing such as padding or inserted X may explain this).'}catch(e){v='Verification skipped: '+e.message}
+ return{out:r.out,steps:[...pre,...r.steps,'────────','Result: '+r.out,v]}}
+const BG=new Set('TH HE IN ER AN RE ON AT EN ND TI ES OR TE OF ED IS IT AL AR ST TO NT NG SE HA AS OU IO LE VE CO ME DE HI RI RO IC NE EA RA CE LI CH LL BE MA SI OM UR'.split(' '));
+const score=s=>{s=A(s);let h=0;for(let i=0;i<s.length-1;i++)if(BG.has(s.substr(i,2)))h++;return s.length>1?h/(s.length-1):0};
+function brute(t){return[...Array(25).keys()].map(i=>{const text=IMPL.caesar(t,{key:String(i+1)},true).out;return{k:i+1,text,score:score(text)}})}
+const perms=n=>n===1?[[0]]:perms(n-1).flatMap(p=>[...Array(n).keys()].map(i=>[...p.slice(0,i),n-1,...p.slice(i)]));
+function analyze(t){const s=A(t),n=s.length;if(n<8)fail('Need at least 8 letters to analyze.');const f={};[...s].forEach(c=>f[c]=(f[c]||0)+1);const ic=Object.values(f).reduce((a,x)=>a+x*(x-1),0)/(n*(n-1)),c=[];
+ const add=(label,text,why)=>c.push({label,text,score:score(text),why});brute(s).forEach(r=>add('Caesar, shift '+r.k,r.text,'Caesar brute force: all 25 shifts tried.'));
+ for(let d=2;d<=Math.min(12,n-1);d++)add('Rail Fence, depth '+d,IMPL.rail(s,{key:d},true).out,'Rail Fence depths 2–12 tried.');
+ for(let w=3;w<=6;w++)perms(w).forEach(p=>add(`Columnar, key ${p.map(x=>x+1).join('')}`,colT(s,{},true,false,p).out,`All orderings of ${w} columns tried.`));
+ c.sort((a,b)=>b.score-a.score);const top=c.slice(0,10).map(x=>({...x,conf:x.score>.14?'likely readable (unverified guess)':x.score>.09?'possible':'weak'}));
+ const fam=ic>.058?'IC ≈ '+ic.toFixed(3)+': close to English. Suggests a transposition cipher (letters only moved) or a monoalphabetic substitution (Caesar included).':ic>.045?'IC ≈ '+ic.toFixed(3)+': in between. Possibly short-key polyalphabetic or a short text.':'IC ≈ '+ic.toFixed(3)+': flat. Suggests polyalphabetic (Vigenère, auto-key, OTP) or Hill/Playfair, which this tool cannot crack without the key.';
+ return{family:fam,top}}
+const C={run,IMPL,F,brute,analyze,norm};if(typeof module!=='undefined')module.exports=C;
+</script><script>var CI=typeof module!=='undefined'?require('./ciphers.js'):C;
+function runTests(){const R=[],t=(n,f)=>{try{const r=f();R.push({n,ok:r===true,m:r===true?'':String(r)})}catch(e){R.push({n,ok:false,m:e.message})}};
+const enc=(id,x,o)=>CI.run(id,x,o,false).out,dec=(id,x,o)=>CI.run(id,x,o,true).out,bad=(id,x,o)=>{try{CI.run(id,x,o,false);return 'no error'}catch(e){return true}};
+const rt=(id,o,x)=>CI.norm(dec(id,enc(id,x,o),o)).startsWith(CI.norm(x))||'roundtrip failed: '+x;
+const msgs=['A','HELLO','The quick brown fox, jumps over thirteen lazy dogs!','AAAAAAAAAA','ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const S={caesar:{key:'7'},mono:{key:'ZEBRAS'},hill:{key:'3 3 2 5'},hill3:{key:'6 24 1 13 16 10 20 17 15'},vig:{key:'LEMON'},vignum:{key:'3 1 4'},autoP:{key:'KEY'},autoC:{key:'KEY'},vernam:{key:'k3y',mode:'text'},rail3:{key:'3'},rail5:{key:'5'},row:{key:'3 1 4 2'},rowkw:{key:'ZEBRAS'},rowpad:{key:'ZEBRAS',pad:true},rownum:{key:'31425'},double:{key:'3',key2:'2 1 3',t1:'rail',t2:'row'},double2:{key:'ZEBRA',key2:'3 1 2',t1:'row',t2:'row'}};
+const id=k=>({vignum:'vig',rowkw:'row',rowpad:'row',rownum:'row',double2:'double'})[k]||k.replace(/\d+$/,'');
+Object.entries(S).forEach(([k,o])=>msgs.forEach(x=>t(`${k} roundtrip "${x.slice(0,12)}"`,()=>rt(id(k),o,x))));
+msgs.forEach(x=>t('playfair roundtrip (X inserts removed) "'+x.slice(0,12)+'"',()=>{const o={key:'MONARCHY'},d=CI.norm(dec('playfair',enc('playfair',x,o),o)).replace(/X/g,''),e=CI.norm(x).replace(/J/g,'I').replace(/X/g,'');return d===e||`got ${d} expected ${e}`}));
+t('caesar vector',()=>enc('caesar','ATTACK',{key:'3'})==='DWWDFN');
+t('caesar keeps case/punct',()=>enc('caesar','Hi, Zed!',{key:'1'})==='Ij, Afe!');
+t('vigenere vector',()=>enc('vig','ATTACKATDAWN',{key:'LEMON'})==='LXFOPVEFRNHR');
+t('autokey plaintext vector',()=>enc('autoP','ATTACKATDAWN',{key:'QUEENLY'})==='QNXEPVYTWTWP');
+t('playfair vector',()=>enc('playfair','HIDETHEGOLDINTHETREESTUMP',{key:'PLAYFAIR EXAMPLE'})==='BMODZBXDNABEKUDMUIXMMOUVIF');
+t('hill vector ACT→POH',()=>enc('hill','ACT',S.hill3)==='POH');
+t('rail vector',()=>enc('rail','WEAREDISCOVEREDFLEEATONCE',{key:'3'})==='WECRLTEERDSOEEFEAOCAIVDEN');
+t('row transposition irregular',()=>enc('row','HELLOWORLD',{key:'2 1 3'})==='EORHLODLWL');
+t('vernam XOR bits',()=>enc('vernam','1100',{key:'1010',mode:'bin'})==='0110');
+t('otp alphabetic',()=>enc('otp','HELLO',{key:'XMCKL',mode:'text'})==='EQNVZ');
+t('otp key length enforced',()=>bad('otp','HELLO',{key:'AB',mode:'text'}));
+t('empty input rejected',()=>bad('caesar','',{key:'3'}));
+t('caesar bad key',()=>bad('caesar','A',{key:'26'}));
+t('mono invalid alphabet',()=>bad('mono','A',{key:'AABCDEFGHIJKLMNOPQRSTUVWXY'}));
+t('hill non-invertible',()=>bad('hill','AB',{key:'2 4 6 8'}));
+t('hill bad size',()=>bad('hill','AB',{key:'1 2 3'}));
+t('rail depth 1 rejected',()=>bad('rail','HELLO',{key:'1'}));
+[2,3,4,6,9].forEach(d=>t('rail depth '+d,()=>rt('rail',{key:String(d)},'DEFENDTHEEASTWALLOFTHECASTLE')));
+return R}
+if(typeof module!=='undefined'&&require.main===module){const r=runTests();r.filter(x=>!x.ok).forEach(x=>console.log('FAIL',x.n,x.m));console.log(r.filter(x=>x.ok).length+'/'+r.length+' passed')}
+</script><script>const $=s=>document.querySelector(s);
+const CIPHERS=[['caesar','Caesar','Shift 1–25'],['mono','Monoalphabetic','26-letter alphabet or keyword'],['playfair','Playfair','Keyword'],['hill','Hill','2×2 or 3×3 integers, e.g. 3 3 2 5'],['vig','Vigenère','Keyword or digits'],['autoP','Auto-key (plaintext)','Primer key'],['autoC','Auto-key (ciphertext)','Primer key'],['vernam','Vernam','Key (text or bits)'],['otp','One-Time Pad','Random key, same length as message'],['rail','Rail Fence','Depth ≥ 2'],['row','Row Transposition','Numeric (3 1 4 2) or keyword'],['double','Double Transposition','Key 1 (depth or columns)']];
+const I18={en:{enc:'Encrypt',dec:'Decrypt',sol:'Show solution',swap:'Swap',copy:'Copy',dl:'Download TXT',clr:'Clear all',inp:'Input',out:'Output',key:'Key',hist:'History (this session)',learn:'Learn ciphers',an:'Auto Cipher Analyzer',test:'Run tests',print:'Print solution',cmp:'Compare'},
+ar:{enc:'تشفير',dec:'فك التشفير',sol:'عرض الحل',swap:'تبديل',copy:'نسخ',dl:'تنزيل TXT',clr:'مسح الكل',inp:'المدخل',out:'المخرج',key:'المفتاح',hist:'السجل (هذه الجلسة)',learn:'تعلّم الشفرات',an:'محلل الشفرات التلقائي',test:'تشغيل الاختبارات',print:'طباعة الحل',cmp:'مقارنة'}};
+let lang='en',cur='caesar',hist=[],last={};const t=k=>I18[lang][k];
+const LEARN={caesar:['Shifts each letter by K positions.','Weak: only 25 keys, brute-forced instantly.','Monoalphabetic'],mono:['Replaces each letter using a fixed permutation of the alphabet.','Weak: letter-frequency analysis (26! keys but pattern-preserving).','Substitution'],playfair:['Encrypts letter pairs using a 5×5 keyword square.','Weak: digraph frequency analysis; I/J merged.','Digraph substitution'],hill:['Multiplies letter blocks by an invertible matrix mod 26.','Weak: known-plaintext attack solves the key matrix.','Block, linear'],vig:['Repeating-keyword Caesar shifts.','Weak: Kasiski/IC reveals the key length.','Polyalphabetic'],autoP:['Key = primer followed by the plaintext itself.','Weak: primer short; plaintext statistics leak into the key.','Polyalphabetic'],autoC:['Key = primer followed by the ciphertext.','Weak: key stream is public after the primer.','Polyalphabetic'],vernam:['Bitwise XOR of plaintext with a key.','Weak if key repeats or is reused.','Stream, XOR'],otp:['XOR / mod-26 addition with a random, equal-length, single-use key.','Unbreakable if truly random and never reused; key distribution is the problem.','Perfect secrecy'],rail:['Writes text in a zigzag over d rails, reads rail by rail.','Weak: few depths to try; letter frequencies unchanged.','Transposition'],row:['Writes text in rows, reads columns in key order.','Weak: anagramming; key length guessable.','Transposition'],double:['Two transposition rounds with independent keys.','Stronger than one round but still attackable.','Transposition ×2']};
+const GROUPS=[['Substitution',['caesar','mono','playfair','hill']],['Polyalphabetic',['vig','autoP','autoC']],['Stream / XOR',['vernam','otp']],['Transposition',['rail','row','double']]];
+function nav(){const b=(id,n)=>`<button data-id="${id}" class="${id===cur?'on':''}">${n}</button>`;$('#nav').innerHTML=GROUPS.map(g=>`<h4>${g[0]}</h4>`+g[1].map(i=>b(i,CIPHERS.find(c=>c[0]===i)[1])).join('')).join('')+`<h4>Tools</h4>`+b('analyzer',t('an'))+b('learn',t('learn'))+b('tests',t('test'))}
+function show(id){cur=id;nav();$('#nav').classList.remove('open');({analyzer,learn,tests})[id]?({analyzer,learn,tests})[id]():cipherView(id)}
+function cipherView(id){const c=CIPHERS.find(x=>x[0]===id),dbl=id==='double',md=id==='vernam'||id==='otp';
+ $('#view').innerHTML=`<h2>${c[1]}</h2><p class="desc">${LEARN[id][0]}<br><code>${C.F[id][0]}</code></p><div class="two"><div><label>${t('inp')}</label><textarea id="in" spellcheck="false"></textarea></div><div><label>${t('out')}</label><pre id="out"></pre></div></div>
+ <div class="two"><div><label>${t('key')} — ${c[2]}</label><input id="key" autocomplete="off" spellcheck="false"></div>${dbl?`<div><label>Key 2</label><input id="key2" autocomplete="off"></div>`:''}</div>
+ ${dbl?`<div class="two"><div><label>Stage 1</label><select id="t1"><option value="rail">Rail Fence (key = depth)</option><option value="row">Row Transposition</option></select></div><div><label>Stage 2</label><select id="t2"><option value="rail">Rail Fence (key = depth)</option><option value="row">Row Transposition</option></select></div></div>`:''}
+ ${md?`<label>Data mode</label><select id="mode"><option value="text">${id==='otp'?'Alphabetic (A–Z)':'Text → binary'}</option><option value="bin">Binary (0/1)</option></select>`:''}
+ ${id==='row'?`<label><input type="checkbox" id="pad" style="width:auto"> Pad last row with X (optional)</label>`:''}
+ <div class="row"><button class="pri" id="bE">${t('enc')}</button><button class="pri" id="bD">${t('dec')}</button><button class="sec" id="bS">${t('sol')}</button><button class="sec" id="bW">${t('swap')}</button><button class="sec" id="bC">${t('copy')}</button><button class="sec" id="bL">${t('dl')}</button><button class="sec" id="bX">${t('clr')}</button>
+ ${id==='caesar'?'<button id="bB">Brute force (25)</button>':''}${id==='otp'?'<button id="bR">Random key</button>':''}<button id="bP">${t('print')}</button></div>
+ <div id="err"></div><pre id="steps" hidden></pre><div id="bf"></div>
+ <h3>${t('cmp')}</h3><pre id="cmp"></pre><h3>${t('hist')}</h3><pre id="hist"></pre>`;
+ const opts=()=>({key:$('#key').value,key2:$('#key2')?.value||'',t1:$('#t1')?.value,t2:$('#t2')?.value,mode:$('#mode')?.value||'text',pad:$('#pad')?.checked});
+ const go=dec=>{$('#err').textContent='';try{const o=opts(),r=C.run(id,$('#in').value,o,dec);last=r;$('#out').textContent=r.out;$('#steps').textContent=r.steps.join('\n');hist.unshift(`${dec?'DEC':'ENC'} ${c[1]} [${o.key}] ${$('#in').value.slice(0,30)} → ${r.out.slice(0,30)}`);hist.length=Math.min(hist.length,15);$('#hist').textContent=hist.join('\n');
+  const other=C.run(id,$('#in').value,o,!dec).out;$('#cmp').textContent=`Encrypt: ${dec?r.out:'' }${dec?'':r.out}\nDecrypt (same input): ${other}`.replace('Encrypt: '+r.out+'\nDecrypt','Encrypt: '+r.out+'\nDecrypt')}catch(e){$('#err').textContent='⚠ '+e.message;$('#out').textContent=''}};
+ $('#bE').onclick=()=>go(false);$('#bD').onclick=()=>go(true);$('#bS').onclick=()=>{if(!last.steps)go(false);$('#steps').hidden=!$('#steps').hidden};
+ $('#bW').onclick=()=>{const a=$('#in').value;$('#in').value=$('#out').textContent;$('#out').textContent=a};
+ $('#bC').onclick=()=>navigator.clipboard?.writeText($('#out').textContent);
+ $('#bL').onclick=()=>{const b=new Blob([($('#out').textContent)+'\n\n'+(last.steps||[]).join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`cipherlab-${id}.txt`;a.click()};
+ $('#bX').onclick=()=>{['#in','#key'].forEach(s=>$(s).value='');$('#key2')&&($('#key2').value='');$('#out').textContent=$('#steps').textContent=$('#err').textContent=$('#bf').innerHTML='';last={}};
+ $('#bP').onclick=()=>{$('#steps').hidden=false;print()};
+ $('#bB')&&($('#bB').onclick=()=>{try{const r=C.brute($('#in').value);const mx=Math.max(...r.map(x=>x.score));$('#bf').innerHTML='<table class="tbl">'+r.map(x=>`<tr><td>${x.k}</td><td${x.score===mx&&mx>.08?' class="ok"':''}>${x.text.replace(/</g,'&lt;')}${x.score===mx&&mx>.08?' ← likely readable':''}</td></tr>`).join('')+'</table>'}catch(e){$('#err').textContent='⚠ '+e.message}});
+ $('#bR')&&($('#bR').onclick=()=>{const n=$('#mode').value==='bin'?($('#in').value.replace(/\s/g,'').length*($('#in').value.trim().match(/^[01\s]+$/)?1:8)):[...$('#in').value.toUpperCase().replace(/[^A-Z]/g,'')].length,a=new Uint32Array(n);crypto.getRandomValues(a);$('#key').value=[...a].map(x=>$('#mode').value==='bin'?x%2:String.fromCharCode(65+x%26)).join('')})}
+function analyzer(){$('#view').innerHTML=`<h2>${t('an')}</h2><label>Ciphertext</label><textarea id="in"></textarea><div class="row"><button class="pri" id="go">Analyze</button></div><div id="err"></div><div id="res"></div><p class="note">Results are statistical guesses. Only a result you recognise as meaningful text counts as verified. Hill, Playfair, Vigenère and OTP cannot be solved without the key.</p>`;
+ $('#go').onclick=()=>{try{const r=C.analyze($('#in').value);$('#err').textContent='';$('#res').innerHTML=`<p>${r.family}</p><table class="tbl"><tr><th>Candidate</th><th>Text</th><th>Confidence</th><th>Why</th></tr>${r.top.map(x=>`<tr><td>${x.label}</td><td>${x.text}</td><td>${x.conf}</td><td>${x.why}</td></tr>`).join('')}</table>`}catch(e){$('#err').textContent='⚠ '+e.message}}}
+function learn(){$('#view').innerHTML=`<h2>${t('learn')}</h2><table class="tbl"><tr><th>Cipher</th><th>Type</th><th>How it works</th><th>Encrypt</th><th>Decrypt</th><th>Weakness</th></tr>${CIPHERS.map(c=>`<tr><td>${c[1]}</td><td>${LEARN[c[0]][2]}</td><td>${LEARN[c[0]][0]}</td><td>${C.F[c[0]][0]}</td><td>${C.F[c[0]][1]}</td><td>${LEARN[c[0]][1]}</td></tr>`).join('')}</table>`}
+function tests(){const r=runTests();$('#view').innerHTML=`<h2>${t('test')}</h2><p class="${r.every(x=>x.ok)?'ok':''}">${r.filter(x=>x.ok).length}/${r.length} passed</p><pre>${r.map(x=>(x.ok?'✓ ':'✗ ')+x.n+(x.m?' — '+x.m:'')).join('\n')}</pre>`}
+$('#theme').onclick=()=>{const l=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=l?'light':'dark';$('#theme').textContent=l?'Dark':'Light'};
+$('#lang').onclick=()=>{lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#lang').textContent=lang==='ar'?'English':'العربية';show(cur)};
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');$('#nav').onclick=e=>e.target.dataset.id&&show(e.target.dataset.id);show('caesar');
+</script></body></html>
